@@ -2,7 +2,7 @@
 
 ![QuantLab](logo.svg)
 
-**Test a trading rule on years of Indian stock prices, and see what it really earned, what it cost and what it risked.**
+**Test a trading rule on years of Indian stock prices, compare about 1,000 mutual funds, and see what they really earned and risked.**
 
 QuantLab by **Harshvardhan Singh**.
 
@@ -17,11 +17,20 @@ QuantLab by **Harshvardhan Singh**.
 | Page | What you can do there |
 |---|---|
 | **Companies** | Pick any of about 5,400 companies and funds on NSE and BSE. See candles, where the rule bought and sold, and the profit or loss of every trade |
+| **Funds** | See which of 53 kinds of mutual funds did well in any period since 2013, compare the funds of one kind, or find funds by your own rules |
 | **Strategy lab** | Run a moving average rule on all NIFTY 50 stocks together, with taxes, fees and slippage |
 | **Rule report** | Compare six rules that were chosen before looking at any result |
 | **Portfolios** | Compare two to four companies, and see whether they fall together |
 | **Settings** | Choose your own rule, money and costs, and try them on one past year |
 | **Users** | Only for the admin: who uses the app, what they tried, and which pages each person gets |
+
+**Funds**, from all kinds to one fund. Red lost money, yellow earned a little, green earned more:
+
+![Kinds of funds as red, yellow and green boxes](screenshots/funds.png)
+
+| The funds of one kind | One fund |
+|---|---|
+| ![Small cap funds next to a Nifty 50 fund](screenshots/fund-kind.png) | ![One fund next to a Nifty 50 fund](screenshots/fund.png) |
 
 | Strategy lab | Risk |
 |---|---|
@@ -35,7 +44,7 @@ QuantLab by **Harshvardhan Singh**.
 
 The towers on the log in page are real data: each one is a month of the NIFTY 50 stocks.
 
-It works on phones and tablets too:
+A short tour shows every new user what each page does. It works on phones and tablets too:
 
 <img src="screenshots/phone-company.png" alt="A company on a phone" width="280"> <img src="screenshots/phone-menu.png" alt="The menu on a phone" width="280">
 
@@ -72,6 +81,7 @@ flowchart LR
     A --> E[Backtest and risk engine]
     A --> D[(PostgreSQL)]
     A --> Y[Yahoo Finance prices]
+    A --> F[AMFI fund prices]
     A --> G[Google login]
 ```
 
@@ -80,7 +90,7 @@ flowchart LR
 | Website | React, TypeScript, Vite, Lightweight Charts, Recharts |
 | Backend | Python, FastAPI, pandas |
 | Database | PostgreSQL |
-| Tests | 249 automated tests with pytest |
+| Tests | 279 automated tests with pytest |
 
 Some details I care about:
 
@@ -93,12 +103,13 @@ Some details I care about:
 ## Known limits
 
 - **Survivorship bias.** Today's NIFTY 50 list is used for all past years, so companies that did badly and left are missing. Real results would probably have been worse.
+- **Closed funds are missing.** They were often the weak ones, so the returns of a kind of fund look a little better than they were.
 - **Yahoo's data has errors.** I corrected the ones I found. Smaller ones may remain.
 - **Costs are estimates.** They use December 2026 rates for every year and assume 0.05% slippage. Capital gains tax is not included.
 
 ## Next
 
-An AI research assistant that answers questions by running the engine, and never by guessing a number.
+A plan builder: split your money between kinds of funds and see what it would have become. After that, an AI research assistant that answers questions by running the engine, and never by guessing a number.
 
 ## The code
 
