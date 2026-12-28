@@ -17,12 +17,17 @@ QuantLab by **Harshvardhan Singh**.
 | Page | What you can do there |
 |---|---|
 | **Companies** | Pick any of about 5,400 companies and funds on NSE and BSE. See candles, where the rule bought and sold, and the profit or loss of every trade |
-| **Funds** | See which of 53 kinds of mutual funds did well in any period since 2013, compare the funds of one kind, or find funds by your own rules |
+| **Funds** | See which of 53 kinds of mutual funds did well in any period since 2013, compare the funds of one kind, see when a rule would have bought and sold a fund, or find funds by your own rules |
+| **Plan builder** | Split some money between kinds of funds, such as 40% index and 30% mid cap, and see what it would have become |
 | **Strategy lab** | Run a moving average rule on all NIFTY 50 stocks together, with taxes, fees and slippage |
 | **Rule report** | Compare six rules that were chosen before looking at any result |
 | **Portfolios** | Compare two to four companies, and see whether they fall together |
 | **Settings** | Choose your own rule, money and costs, and try them on one past year |
 | **Users** | Only for the admin: who uses the app, what they tried, and which pages each person gets |
+
+**The first page**, with a picture for every part of the app:
+
+![A search box, real candles and six pictures that open the parts of QuantLab](screenshots/home.png)
 
 **Funds**, from all kinds to one fund. Red lost money, yellow earned a little, green earned more:
 
@@ -30,7 +35,11 @@ QuantLab by **Harshvardhan Singh**.
 
 | The funds of one kind | One fund |
 |---|---|
-| ![Small cap funds next to a Nifty 50 fund](screenshots/fund-kind.png) | ![One fund next to a Nifty 50 fund](screenshots/fund.png) |
+| ![Small cap funds next to a Nifty 50 fund](screenshots/fund-kind.png) | ![One fund, with marks where the rule bought and sold](screenshots/fund.png) |
+
+**Plan builder**, with an example split over five years:
+
+![A split between four kinds of funds and what it became](screenshots/plan.png)
 
 | Strategy lab | Risk |
 |---|---|
@@ -90,7 +99,7 @@ flowchart LR
 | Website | React, TypeScript, Vite, Lightweight Charts, Recharts |
 | Backend | Python, FastAPI, pandas |
 | Database | PostgreSQL |
-| Tests | 279 automated tests with pytest |
+| Tests | 297 automated tests with pytest |
 
 Some details I care about:
 
@@ -105,11 +114,12 @@ Some details I care about:
 - **Survivorship bias.** Today's NIFTY 50 list is used for all past years, so companies that did badly and left are missing. Real results would probably have been worse.
 - **Closed funds are missing.** They were often the weak ones, so the returns of a kind of fund look a little better than they were.
 - **Yahoo's data has errors.** I corrected the ones I found. Smaller ones may remain.
+- **The middle fund is known only afterwards.** The Plan builder uses the middle fund of each kind, which shows what was typical and not what somebody could have picked.
 - **Costs are estimates.** They use December 2026 rates for every year and assume 0.05% slippage. Capital gains tax is not included.
 
 ## Next
 
-A plan builder: split your money between kinds of funds and see what it would have become. After that, an AI research assistant that answers questions by running the engine, and never by guessing a number.
+An AI research assistant that answers questions by running the engine, and never by guessing a number.
 
 ## The code
 
