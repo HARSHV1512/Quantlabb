@@ -1,10 +1,10 @@
-<!-- QuantLab by Harshvardhan Singh, son of Anita Singh & Rajesh Kumar Singh -->
+<!-- QuantLab by Harshvardhan Singh -->
 
 ![QuantLab](logo.svg)
 
 **Test a trading rule on years of Indian stock prices, and see what it really earned, what it cost and what it risked.**
 
-QuantLab by **Harshvardhan Singh**, son of Anita Singh & Rajesh Kumar Singh.
+QuantLab by **Harshvardhan Singh**.
 
 **Live site: [quantlab-harshvardhan.vercel.app](https://quantlab-harshvardhan.vercel.app)** (free account, with an email or Google)
 
