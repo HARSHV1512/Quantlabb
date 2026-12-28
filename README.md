@@ -119,7 +119,7 @@ Some details I care about:
 
 ## Next
 
-An AI research assistant that answers questions by running the engine, and never by guessing a number.
+The next version is in the works, and you will be able to ask it things. Until then, tell me what is confusing or wrong and I will work on it.
 
 ## The code
 
